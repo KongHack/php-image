@@ -4,13 +4,18 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased](https://github.com/KongHack/php-image)
 
+
+
+## [1.0.4](https://github.com/KongHack/php-image/releases/tag/1.0.4)
 - Require PHP 8.4.27 or 8.5.12 to address CVE-2026-109618 and CVE-2026-109619.
 - Build pinned extensions from their upstream release archives so a PECL outage
   cannot block security rebuilds or silently leave an image missing extensions.
 
 
+
 ## [1.0.3](https://github.com/KongHack/php-image/releases/tag/1.0.3)
 - Publish images for `linux/amd64` only and remove ARM emulation from the build workflow.
+
 
 
 ## [1.0.2](https://github.com/KongHack/php-image/releases/tag/1.0.2)

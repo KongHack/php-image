@@ -8,10 +8,13 @@ The images are published to the GitHub Container Registry under the MIT License.
 
 ## Supported images
 
-| PHP | Base image | Compatibility tag |
+| Minimum PHP | Base image | Compatibility tag |
 | --- | --- | --- |
-| 8.4 | `php:8.4-fpm-bookworm` | `ghcr.io/konghack/php:8.4` |
-| 8.5 | `php:8.5-fpm-bookworm` | `ghcr.io/konghack/php:8.5` |
+| 8.4.29 | `php:8.4-fpm-bookworm` | `ghcr.io/konghack/php:8.4` |
+| 8.5.14 | `php:8.5-fpm-bookworm` | `ghcr.io/konghack/php:8.5` |
+
+PHP 8.6 is blocked by [Swoole compatibility](https://github.com/swoole/swoole-src/issues/6576).
+Swoole 6.3.2 requires PHP 8.5 or earlier.
 
 There is intentionally no `latest` tag. Choose the PHP runtime line explicitly:
 
@@ -85,12 +88,12 @@ Run builds from the repository root so the Dockerfiles can copy their matching
 configuration files:
 
 ```console
-docker build -f php-8.4/Dockerfile -t konghack/php:8.4 .
-docker build -f php-8.5/Dockerfile -t konghack/php:8.5 .
+docker build --pull -f php-8.4/Dockerfile -t konghack/php:8.4 .
+docker build --pull -f php-8.5/Dockerfile -t konghack/php:8.5 .
 ```
 
-Each Dockerfile verifies the required extensions, session handler, FPM
-configuration, and Composer installation during the build.
+Each Dockerfile verifies the minimum PHP version, required extensions, session
+handler, FPM configuration, and Composer installation during the build.
 
 ## Publishing
 

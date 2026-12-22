@@ -4,7 +4,7 @@ ARG APCU_VERSION=5.1.28
 ARG GNUPG_VERSION=1.5.4
 ARG IMAP_VERSION=1.0.3
 ARG MAILPARSE_VERSION=3.2.0
-ARG MONGODB_VERSION=1.21.9
+ARG MONGODB_VERSION=1.21.16
 ARG MSGPACK_VERSION=3.0.1
 ARG MSGPACK_COMMIT=e0a661605ac03459909f66802bc83a3ba16cc9da
 ARG REDIS_VERSION=6.3.0
@@ -32,7 +32,8 @@ RUN apt-get update \
 
 # PHPIZE_DEPS must be word-split. The final smoke test catches missing runtime
 # libraries if any earlier command in the dependency-discovery pipeline fails.
-# hadolint ignore=DL3008,DL4006,SC2086
+# Each phpize build needs its own temporary working directory within this RUN.
+# hadolint ignore=DL3003,DL3008,DL4006,SC2086
 RUN set -eux; \
     savedAptMark="$(apt-mark showmanual)"; \
     apt-get update; \
@@ -141,7 +142,7 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 # Dollar-prefixed expressions below are PHP, not shell expansions.
 # hadolint ignore=SC2016
 RUN php -r 'foreach (["apcu", "bcmath", "curl", "exif", "fileinfo", "gd", "gnupg", "imap", "intl", "mailparse", "mbstring", "mongodb", "msgpack", "pcntl", "pdo_mysql", "posix", "redis", "sockets", "ssh2", "swoole", "xml", "zip"] as $extension) { if (!extension_loaded($extension)) { fwrite(STDERR, "Missing extension: {$extension}\n"); exit(1); } }' \
- && php -r 'if (version_compare(PHP_VERSION, "8.4.27", "<")) { fwrite(STDERR, "PHP 8.4.27 or newer is required\n"); exit(1); }' \
+ && php -r 'if (version_compare(PHP_VERSION, "8.4.29", "<")) { fwrite(STDERR, "PHP 8.4.29 or newer is required\n"); exit(1); }' \
  && php -r 'if (ini_get("session.save_handler") !== "files") { fwrite(STDERR, "Unexpected session handler\n"); exit(1); }' \
  && php-fpm -t \
  && composer --version

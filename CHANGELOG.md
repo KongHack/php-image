@@ -3,6 +3,8 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased](https://github.com/KongHack/php-image)
+- Require PHP 8.4.29 and 8.5.14 on their respective image lines.
+- Update the MongoDB extension to 1.21.16 on PHP 8.4 and 8.5.
 
 
 

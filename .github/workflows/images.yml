@@ -9,8 +9,6 @@ on:
       - main
     tags:
       - "[0-9]+.[0-9]+.[0-9]+"
-  schedule:
-    - cron: "17 9 * * 1"
   workflow_dispatch:
 
 concurrency:

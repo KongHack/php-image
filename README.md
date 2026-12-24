@@ -22,8 +22,8 @@ There is intentionally no `latest` tag. Choose the PHP runtime line explicitly:
 FROM ghcr.io/konghack/php:8.5
 ```
 
-The compatibility tags are rebuilt when their source changes and on the scheduled
-maintenance build. Release tags combine the PHP line and project release, such as
+Compatibility tags rebuild on pushes to `main` and manual runs on `main`.
+Release tags combine the PHP line and project release, such as
 `8.5-1.0.0`. Production consumers that need immutable inputs should pin a release
 tag or, for strict reproducibility, the image digest shown by GHCR.
 
@@ -57,8 +57,9 @@ and the following PHP extensions:
 
 PECL extension versions are pinned as Docker build arguments in each Dockerfile.
 The upstream PHP and Composer image tags and Debian package repositories remain
-moving inputs. Scheduled builds pick up their security and patch updates; the
-resulting GHCR digest is the authoritative immutable identifier.
+moving inputs. To pick up upstream security patches between source changes,
+run `gh workflow run images.yml --ref main`. The resulting GHCR digest is the
+authoritative immutable identifier.
 
 ## Configuration
 
@@ -98,7 +99,7 @@ handler, FPM configuration, and Composer installation during the build.
 ## Publishing
 
 The GitHub Actions workflow validates pull requests and publishes `linux/amd64`
-images for the `main` branch, scheduled maintenance builds, and releases.
+images for the `main` branch and releases.
 
 - A build of the default branch updates `8.4` and `8.5`.
 - A Git tag such as `1.0.0` publishes `8.4-1.0.0` and `8.5-1.0.0`.
